@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exclusive Tech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#0b1220;
+      color:white;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      padding:15px;
+      background:#000;
+    }
+
+    .logo{color:#00d4ff;font-weight:bold;}
+
+    .hero{
+      text-align:center;
+      padding:60px 20px;
+      background:linear-gradient(#0b1220,#111a2e);
+    }
+
+    .btn{
+      background:#00d4ff;
+      color:black;
+      padding:12px;
+      display:inline-block;
+      margin-top:10px;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .grid{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      padding:15px;
+    }
+
+    .card{
+      width:200px;
+      background:#111a2e;
+      margin:10px;
+      padding:10px;
+      border-radius:10px;
+      text-align:center;
+    }
+
+    img{
+      width:100%;
+      height:130px;
+      object-fit:cover;
+      border-radius:5px;
+    }
+
+    button{
+      width:100%;
+      margin-top:5px;
+      padding:8px;
+      background:#00d4ff;
+      border:none;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .cart{
+      position:sticky;
+      bottom:0;
+      background:#000;
+      padding:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Exclusive Tech</div>
+</header>
+
+<div class="hero">
+  <h1>Premium Student Tech Store</h1>
+  <a class="btn" href="#shop">Shop Now</a>
+</div>
+
+<div class="grid" id="shop"></div>
+
+<div class="cart">
+  <h3>Total: R<span id="total">0</span></h3>
+  <button onclick="checkout()">Checkout on WhatsApp</button>
+</div>
+
+<script>
+
+let phone = "27719931209";
+
+let products = [
+  {name:"Earbuds", price:180, img:"https://images.unsplash.com/photo-1585386959984-a41552231693"},
+  {name:"Speaker", price:320, img:"https://images.unsplash.com/photo-1589003077984-894e133dabab"},
+  {name:"Fast Charger", price:120, img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0"},
+  {name:"Power Bank", price:280, img:"https://images.unsplash.com/photo-1609592806596-4d4d1d2f7a9a"}
+];
+
+let cart=[];
+
+function load(){
+  let box=document.getElementById("shop");
+
+  products.forEach(p=>{
+    box.innerHTML+=`
+      <div class="card">
+        <img src="${p.img}">
+        <h4>${p.name}</h4>
+        <p>R${p.price}</p>
+        <button onclick="add('${p.name}')">Add</button>
+      </div>
+    `;
+  });
+}
+
+function add(name){
+  let item=cart.find(i=>i.name===name);
+
+  if(item){
+    item.qty++;
+  }else{
+    let p=products.find(x=>x.name===name);
+    cart.push({name:p.name,price:p.price,qty:1});
+  }
+
+  update();
+}
+
+function update(){
+  let total=0;
+  cart.forEach(i=>total+=i.price*i.qty);
+  document.getElementById("total").innerText=total;
+}
+
+function checkout(){
+  let msg="ORDER:%0A";
+  cart.forEach(i=>{
+    msg+=i.name+" x"+i.qty+" = R"+(i.price*i.qty)+"%0A";
+  });
+
+  msg+="TOTAL: R"+document.getElementById("total").innerText;
+
+  window.open("https://wa.me/"+phone+"?text="+msg);
+}
+
+load();
+
+</script>
+
+</body>
+</html>
